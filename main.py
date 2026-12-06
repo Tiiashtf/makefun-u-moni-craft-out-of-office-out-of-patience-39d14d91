@@ -15,9 +15,12 @@ LINE = (
 
 
 def main() -> None:
+    line = LINE.strip()
+    if not line or len(line) > 160:
+        raise SystemExit("entry line must be 1-160 non-blank characters")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(line)
 
 
 if __name__ == "__main__":
